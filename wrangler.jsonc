@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "a1-restaurant-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-30",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "a1-restaurant-db",
+      "database_id": "16055758-fa34-4e9e-95eb-e425d0119d01"
+    }
+  ]
+}
