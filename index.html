@@ -1,260 +1,135 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A1 RESTAURANT | Order Online</title>
 
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#fff8ef;color:#302016;font-family:Arial,sans-serif}
-header{background:#382117;color:white;padding:20px;text-align:center}
-header h1{margin:0}
-.wrap{max-width:1000px;margin:auto;padding:18px}
-.hero{background:#f2ddc5;padding:25px;border-radius:18px;margin-bottom:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
-.card{background:white;border:1px solid #eadaca;border-radius:15px;padding:16px;margin-bottom:15px}
-.art{font-size:55px;text-align:center;background:#f8eadb;padding:20px;border-radius:12px}
-button{border:0;border-radius:9px;padding:12px;background:#713d27;color:white;font-weight:bold;cursor:pointer}
-input,textarea,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;margin:7px 0 14px;font-size:15px}
-label{font-weight:bold;font-size:13px}
-.line{padding:10px 0;border-bottom:1px solid #eee}
-.success{color:green;font-weight:bold}
-.error{color:red;font-weight:bold}
-@media(max-width:600px){.wrap{padding:12px}}
-</style>
-</head>
 
-<body>
 
-<header>
-<h1>A1 RESTAURANT</h1>
-<p>Fresh Food • Great Taste • Easy Ordering</p>
-</header>
 
-<div class="wrap">
 
-<section class="hero">
-<h2>Welcome to A1 RESTAURANT 🍽️</h2>
-<p>Choose your favourite food and order easily.</p>
-</section>
 
-<h2>Our Menu</h2>
-<div class="grid" id="menu"></div>
 
-<div class="card">
-<h2>Your Cart 🛒</h2>
-<div id="cart">Your cart is empty.</div>
-<h3>Total: ₹<span id="total">0</span></h3>
-</div>
 
-<div class="card">
-<h2>Customer Details</h2>
 
-<label>Your Name</label>
-<input id="customerName" placeholder="Enter your name">
 
-<label>Mobile Number</label>
-<input id="phone" maxlength="10" inputmode="numeric" placeholder="10 digit mobile number">
 
-<label>Order Type</label>
-<select id="mode" onchange="changeMode()">
-<option value="restaurant">Dine In - Restaurant</option>
-<option value="delivery">Home Delivery</option>
-</select>
+A1 RESTAURANT
 
-<div id="tableBox">
-<label>Table Number</label>
-<input id="tableNumber" placeholder="Enter table number">
-</div>
 
-<div id="addressBox" style="display:none">
-<label>Delivery Address</label>
-<textarea id="address" placeholder="Enter complete delivery address"></textarea>
-</div>
+Fresh Food • Great Taste • Easy Ordering
 
-<button onclick="placeOrder()">Confirm Order</button>
 
-<p id="result"></p>
-</div>
 
-<div class="card">
-<h2>Track Your Order</h2>
-<input id="trackCode" placeholder="Enter Order Code">
-<button onclick="trackOrder()">Track Order</button>
-<div id="tracking"></div>
-</div>
 
-</div>
 
-<script>
 
-const API="https://a1-restaurant-api.amanjaiswal16372.workers.dev";
 
-const products=[
-{name:"Chocolate Truffle Cake",price:650,emoji:"🎂"},
-{name:"Red Velvet Cupcake",price:120,emoji:"🧁"},
-{name:"Butter Croissant",price:95,emoji:"🥐"},
-{name:"Blueberry Cheesecake",price:240,emoji:"🍰"},
-{name:"Chocolate Brownie",price:150,emoji:"🍫"},
-{name:"Bento Celebration Cake",price:499,emoji:"🎁"}
-];
+Welcome to A1 RESTAURANT 🍽️
 
-let cart={};
 
-function renderMenu(){
-document.getElementById("menu").innerHTML=products.map((p,i)=>`
-<div class="card">
-<div class="art">${p.emoji}</div>
-<h3>${p.name}</h3>
-<h3>₹${p.price}</h3>
-<button onclick="add(${i})">Add to Cart</button>
-</div>
-`).join("");
-}
+Choose your favourite food and order easily.
 
-function add(i){
-cart[i]=(cart[i]||0)+1;
-renderCart();
-}
 
-function remove(i){
-cart[i]--;
-if(cart[i]<=0)delete cart[i];
-renderCart();
-}
 
-function renderCart(){
-let keys=Object.keys(cart);
-let total=0;
 
-document.getElementById("cart").innerHTML=keys.length?
-keys.map(i=>{
-let p=products[i];
-total+=p.price*cart[i];
-return `<div class="line">
-${p.name} × ${cart[i]}
-<button onclick="remove(${i})">−</button>
-</div>`;
-}).join(""):"Your cart is empty.";
+Our Menu
 
-document.getElementById("total").textContent=total;
-}
 
-function changeMode(){
-let mode=document.getElementById("mode").value;
-document.getElementById("tableBox").style.display=
-mode==="restaurant"?"block":"none";
-document.getElementById("addressBox").style.display=
-mode==="delivery"?"block":"none";
-}
 
-async function placeOrder(){
 
-let name=document.getElementById("customerName").value.trim();
-let phone=document.getElementById("phone").value.trim();
-let mode=document.getElementById("mode").value;
-let tableNumber=document.getElementById("tableNumber").value.trim();
-let address=document.getElementById("address").value.trim();
 
-let result=document.getElementById("result");
 
-if(!name||!/^\d{10}$/.test(phone)){
-result.innerHTML='<span class="error">Enter valid name and mobile number.</span>';
-return;
-}
 
-if(!Object.keys(cart).length){
-result.innerHTML='<span class="error">Please add food to cart.</span>';
-return;
-}
+Your Cart 🛒
 
-if(mode==="restaurant"&&!tableNumber){
-result.innerHTML='<span class="error">Enter table number.</span>';
-return;
-}
 
-if(mode==="delivery"&&!address){
-result.innerHTML='<span class="error">Enter delivery address.</span>';
-return;
-}
+Your cart is empty.
 
-let items=Object.keys(cart).map(i=>({
-name:products[i].name,
-price:products[i].price,
-quantity:cart[i]
-}));
 
-let payload={name,phone,mode,tableNumber,address,items};
+Total: ₹0
 
-result.textContent="Placing your order...";
 
-try{
 
-let response=await fetch(API+"/api/orders",{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify(payload)
-});
 
-let data=await response.json();
 
-if(!response.ok)throw new Error(data.error||"Order failed");
 
-result.innerHTML=
-`<span class="success">
-Order successfully placed!<br>
-Order Code: ${data.orderCode}<br>
-Total: ₹${data.total}
-</span>`;
 
-document.getElementById("trackCode").value=data.orderCode;
+🤖 A1 AI Waiter
 
-cart={};
-renderCart();
 
-}catch(error){
-result.innerHTML='<span class="error">'+error.message+'</span>';
-}
+Ask me about our food, prices and recommendations!
 
-}
 
-async function trackOrder(){
 
-let code=document.getElementById("trackCode").value.trim();
-let box=document.getElementById("tracking");
 
-if(!code){
-box.textContent="Enter your order code.";
-return;
-}
 
-box.textContent="Checking order...";
+AI Waiter: Hello! Welcome to A1 Restaurant. What would you like to eat today?
 
-try{
-let response=await fetch(API+"/api/orders/"+encodeURIComponent(code));
-let data=await response.json();
 
-if(!response.ok)throw new Error(data.error||"Order not found");
 
-let o=data.order;
 
-box.innerHTML=`
-<h3>Order: ${o.order_code}</h3>
-<p>Customer: ${o.name}</p>
-<p>Status: <b>${o.status}</b></p>
-<p>Total: ₹${o.total_amount}</p>
-`;
 
-}catch(error){
-box.textContent=error.message;
-}
 
-}
 
-renderMenu();
-renderCart();
 
-</script>
-</body>
-</html>
+Send
+
+
+
+
+
+
+
+
+
+
+
+Customer Details
+
+
+Your Name
+
+
+
+Mobile Number
+
+
+
+Order Type
+
+Dine In - Restaurant
+Home Delivery
+
+
+
+Table Number
+
+
+
+
+
+Delivery Address
+
+
+
+
+Confirm Order
+
+
+
+
+
+
+
+
+
+Track Your Order
+
+
+Track Order
+
+
+
+
+
+
+
+
+
+
