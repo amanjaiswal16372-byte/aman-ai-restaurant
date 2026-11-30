@@ -1,135 +1,683 @@
-
-
-
-
-
-
-
-
-
-
-
-A1 RESTAURANT
-
-
-Fresh Food • Great Taste • Easy Ordering
-
-
-
-
-
-
-
-Welcome to A1 RESTAURANT 🍽️
-
-
-Choose your favourite food and order easily.
-
-
-
-
-Our Menu
-
-
-
-
-
-
-
-Your Cart 🛒
-
-
-Your cart is empty.
-
-
-Total: ₹0
-
-
-
-
-
-
-
-🤖 A1 AI Waiter
-
-
-Ask me about our food, prices and recommendations!
-
-
-
-
-
-AI Waiter: Hello! Welcome to A1 Restaurant. What would you like to eat today?
-
-
-
-
-
-
-
-
-Send
-
-
-
-
-
-
-
-
-
-
-
-Customer Details
-
-
-Your Name
-
-
-
-Mobile Number
-
-
-
-Order Type
-
-Dine In - Restaurant
-Home Delivery
-
-
-
-Table Number
-
-
-
-
-
-Delivery Address
-
-
-
-
-Confirm Order
-
-
-
-
-
-
-
-
-
-Track Your Order
-
-
-Track Order
-
-
-
-
-
-
-
-
-
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A1 RESTAURANT | Online Food Ordering</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f7f0e5;
+  color: #38251c;
+}
+
+header {
+  background: #39251c;
+  color: white;
+  text-align: center;
+  padding: 28px 12px;
+}
+
+header h1 {
+  font-size: 30px;
+  letter-spacing: 2px;
+}
+
+header p {
+  margin-top: 10px;
+  color: #e8c9a5;
+}
+
+.hero {
+  background: linear-gradient(120deg,#6b4230,#3b261d);
+  color: white;
+  text-align: center;
+  padding: 45px 15px;
+}
+
+.hero h2 {
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+.container {
+  width: 94%;
+  max-width: 1100px;
+  margin: 25px auto;
+}
+
+.section-title {
+  font-size: 24px;
+  margin: 25px 0 18px;
+  color: #543523;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 18px;
+}
+
+.card {
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px #00000012;
+}
+
+.food-image {
+  height: 145px;
+  background: #e9d7c4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 65px;
+}
+
+.card-content {
+  padding: 15px;
+}
+
+.card h3 {
+  margin-bottom: 8px;
+}
+
+.price {
+  font-weight: bold;
+  color: #8b4c25;
+  margin: 12px 0;
+}
+
+button {
+  border: none;
+  background: #75452d;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+button:hover {
+  background: #492b1d;
+}
+
+.full-btn {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.panel {
+  background: white;
+  padding: 20px;
+  border-radius: 13px;
+  margin-top: 22px;
+  box-shadow: 0 3px 12px #00000010;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.cart-item button {
+  padding: 7px 11px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  margin-top: 7px;
+  margin-bottom: 15px;
+  border: 1px solid #d5c3b3;
+  border-radius: 7px;
+  font-size: 15px;
+  background: #fffdf9;
+}
+
+label {
+  font-weight: bold;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.chat-box {
+  height: 270px;
+  overflow-y: auto;
+  background: #fbf7f1;
+  padding: 12px;
+  border-radius: 9px;
+  margin: 15px 0;
+}
+
+.message {
+  padding: 11px;
+  border-radius: 9px;
+  margin-bottom: 10px;
+  max-width: 90%;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.bot {
+  background: #ead8c6;
+}
+
+.user {
+  background: #70452e;
+  color: white;
+  margin-left: auto;
+}
+
+.chat-controls {
+  display: flex;
+  gap: 7px;
+}
+
+.chat-controls input {
+  flex: 1;
+  min-width: 0;
+}
+
+.chat-controls button {
+  margin-top: 7px;
+}
+
+.result {
+  background: #f4e9db;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 15px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  background: #39251c;
+  color: white;
+  text-align: center;
+  padding: 25px;
+  margin-top: 35px;
+}
+
+.small {
+  font-size: 13px;
+  color: #765b49;
+  line-height: 1.5;
+}
+
+@media(max-width:480px) {
+  header h1 {
+    font-size: 25px;
+  }
+  .hero h2 {
+    font-size: 23px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>A1 RESTAURANT</h1>
+  <p>Fresh Food • Great Taste • Easy Ordering</p>
+</header>
+
+<section class="hero">
+  <h2>Welcome to A1 RESTAURANT 🍽️</h2>
+  <p>Choose your favourite food and order easily.</p>
+</section>
+
+<main class="container">
+
+  <h2 class="section-title">Our Menu 🍽️</h2>
+  <div class="menu" id="menu"></div>
+
+  <section class="panel">
+    <h2>Your Cart 🛒</h2>
+    <div id="cartItems">Your cart is empty.</div>
+    <h3 id="total" style="margin-top:15px">Total: ₹0</h3>
+  </section>
+
+  <section class="panel">
+    <h2>🤖 A1 AI Waiter</h2>
+    <p class="small">
+      Ask me about our food, prices and recommendations!
+    </p>
+
+    <div class="chat-box" id="chatBox">
+      <div class="message bot">
+        AI Waiter: Hello! Welcome to A1 Restaurant.
+        What would you like to eat today?
+      </div>
+    </div>
+
+    <div class="chat-controls">
+      <input id="aiMessage" placeholder="Ask about food...">
+      <button id="voiceButton" type="button" onclick="startVoice()">🎤</button>
+      <button type="button" onclick="sendAIMessage()">Send</button>
+    </div>
+
+    <p id="aiStatus" class="small"></p>
+  </section>
+
+  <section class="panel">
+    <h2>Customer Details</h2>
+
+    <form id="orderForm">
+
+      <label>Your Name</label>
+      <input id="customerName" required maxlength="60"
+        placeholder="Enter your name">
+
+      <label>Mobile Number</label>
+      <input id="customerPhone" required
+        type="tel" inputmode="numeric"
+        pattern="[6-9][0-9]{9}"
+        maxlength="10"
+        placeholder="10 digit mobile number">
+
+      <label>Order Type</label>
+      <select id="orderMode" onchange="changeMode()">
+        <option value="restaurant">Dine In - Restaurant</option>
+        <option value="delivery">Home Delivery</option>
+      </select>
+
+      <div id="tableBox">
+        <label>Table Number</label>
+        <input id="tableNumber" placeholder="Enter table number">
+      </div>
+
+      <div id="addressBox" class="hidden">
+        <label>Delivery Address</label>
+        <textarea id="deliveryAddress"
+          placeholder="Enter complete delivery address"></textarea>
+      </div>
+
+      <button class="full-btn" type="submit" id="orderButton">
+        Confirm Order
+      </button>
+
+      <p id="orderStatus" class="small"></p>
+
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>Track Your Order 📦</h2>
+
+    <label>Order Code</label>
+    <input id="trackCode" placeholder="Example: A1-XXXXXXXX">
+
+    <button class="full-btn" onclick="trackOrder()">
+      Track Order
+    </button>
+
+    <div id="trackingResult"></div>
+  </section>
+
+</main>
+
+<footer>
+  <h3>A1 RESTAURANT</h3>
+  <p>Thank you for visiting us ❤️</p>
+</footer>
+
+<script>
+"use strict";
+
+const API = "https://a1-restaurant-api.amanjaiswal16372.workers.dev";
+
+const products = [
+  {id:1,name:"Chocolate Truffle Cake",price:650,emoji:"🎂"},
+  {id:2,name:"Red Velvet Cupcake",price:120,emoji:"🧁"},
+  {id:3,name:"Butter Croissant",price:95,emoji:"🥐"},
+  {id:4,name:"Blueberry Cheesecake",price:240,emoji:"🍰"},
+  {id:5,name:"Chocolate Brownie",price:150,emoji:"🍫"},
+  {id:6,name:"Bento Celebration Cake",price:499,emoji:"🎂"}
+];
+
+let cart = [];
+
+function renderMenu() {
+  const menu = document.getElementById("menu");
+
+  menu.innerHTML = products.map(p => `
+    <article class="card">
+      <div class="food-image">${p.emoji}</div>
+      <div class="card-content">
+        <h3>${p.name}</h3>
+        <p class="price">₹${p.price}</p>
+        <button onclick="addToCart(${p.id})">
+          Add to Cart +
+        </button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  const existing = cart.find(p => p.id === id);
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({...product,quantity:1});
+  }
+
+  renderCart();
+}
+
+function changeQuantity(id,change) {
+  const item = cart.find(p => p.id === id);
+  if (!item) return;
+
+  item.quantity += change;
+
+  if (item.quantity <= 0) {
+    cart = cart.filter(p => p.id !== id);
+  }
+
+  renderCart();
+}
+
+function renderCart() {
+  const box = document.getElementById("cartItems");
+
+  if (cart.length === 0) {
+    box.textContent = "Your cart is empty.";
+  } else {
+    box.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <div>
+          <strong>${item.name}</strong><br>
+          ₹${item.price} × ${item.quantity}
+        </div>
+        <div>
+          <button onclick="changeQuantity(${item.id},-1)">−</button>
+          <button onclick="changeQuantity(${item.id},1)">+</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  document.getElementById("total").textContent =
+    "Total: ₹" + getTotal();
+}
+
+function getTotal() {
+  return cart.reduce((sum,item) =>
+    sum + item.price * item.quantity,0);
+}
+
+function changeMode() {
+  const mode = document.getElementById("orderMode").value;
+
+  document.getElementById("tableBox")
+    .classList.toggle("hidden",mode !== "restaurant");
+
+  document.getElementById("addressBox")
+    .classList.toggle("hidden",mode !== "delivery");
+}
+
+document.getElementById("orderForm").addEventListener("submit",
+async function(event) {
+  event.preventDefault();
+
+  if (cart.length === 0) {
+    alert("Please add food items to your cart first.");
+    return;
+  }
+
+  const name = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+  const mode = document.getElementById("orderMode").value;
+  const tableNumber = document.getElementById("tableNumber").value.trim();
+  const address = document.getElementById("deliveryAddress").value.trim();
+
+  if (!/^[6-9][0-9]{9}$/.test(phone)) {
+    alert("Please enter a valid 10 digit mobile number.");
+    return;
+  }
+
+  if (mode === "restaurant" && !tableNumber) {
+    alert("Please enter your table number.");
+    return;
+  }
+
+  if (mode === "delivery" && !address) {
+    alert("Please enter your delivery address.");
+    return;
+  }
+
+  const button = document.getElementById("orderButton");
+  const status = document.getElementById("orderStatus");
+
+  button.disabled = true;
+  button.textContent = "Placing Order...";
+  status.textContent = "";
+
+  try {
+    const response = await fetch(API + "/api/orders", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        name,
+        phone,
+        mode,
+        tableNumber,
+        address,
+        items:cart.map(item => ({
+          name:item.name,
+          price:item.price,
+          quantity:item.quantity
+        }))
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || "Order could not be placed.");
+    }
+
+    status.innerHTML = `
+      <div class="result">
+        <h3>✅ Order Successfully Placed!</h3>
+        <p>Order Code: <strong>${result.orderCode}</strong></p>
+        <p>Total: ₹${result.total}</p>
+        <p>Please save your order code to track your order.</p>
+      </div>
+    `;
+
+    document.getElementById("trackCode").value = result.orderCode;
+
+    cart = [];
+    renderCart();
+
+  } catch(error) {
+    status.textContent = "Error: " + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "Confirm Order";
+  }
+});
+
+async function trackOrder() {
+  const code = document.getElementById("trackCode")
+    .value.trim().toUpperCase();
+
+  const box = document.getElementById("trackingResult");
+
+  if (!/^A1-[A-Z0-9]{8}$/.test(code)) {
+    box.textContent = "Please enter a valid order code.";
+    return;
+  }
+
+  box.textContent = "Checking your order...";
+
+  try {
+    const response = await fetch(
+      API + "/api/orders/" + encodeURIComponent(code)
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Order not found.");
+    }
+
+    const order = result.order;
+    const items = result.items || [];
+
+    box.innerHTML = `
+      <div class="result">
+        <h3>Order Found ✅</h3>
+        <p><strong>Order:</strong> ${order.order_code}</p>
+        <p><strong>Status:</strong> ${order.status}</p>
+        <p><strong>Order Type:</strong>
+          ${order.order_mode === "delivery" ? "Home Delivery" : "Dine In"}
+        </p>
+        <p><strong>Total:</strong> ₹${order.total_amount}</p>
+        <hr style="margin:10px 0">
+        <strong>Items:</strong>
+        ${items.map(item =>
+          `<p>${item.item_name} × ${item.quantity} — ₹${item.price * item.quantity}</p>`
+        ).join("")}
+      </div>
+    `;
+
+  } catch(error) {
+    box.textContent = error.message;
+  }
+}
+
+// AI Waiter - Text Chat
+function addChatMessage(message,type) {
+  const box = document.getElementById("chatBox");
+  const div = document.createElement("div");
+
+  div.className = "message " + type;
+  div.textContent = message;
+
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+async function sendAIMessage() {
+  const input = document.getElementById("aiMessage");
+  const status = document.getElementById("aiStatus");
+
+  const message = input.value.trim();
+
+  if (!message) return;
+
+  if (message.length > 1000) {
+    status.textContent = "Message is too long.";
+    return;
+  }
+
+  addChatMessage(message,"user");
+  input.value = "";
+
+  status.textContent = "AI Waiter is thinking...";
+
+  try {
+    const response = await fetch(API + "/api/ai/chat", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({message})
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "AI service unavailable.");
+    }
+
+    addChatMessage(result.reply,"bot");
+    status.textContent = "AI Waiter is ready.";
+
+    speak(result.reply);
+
+  } catch(error) {
+    status.textContent =
+      "AI Waiter connection problem: " + error.message;
+  }
+}
+
+document.getElementById("aiMessage")
+.addEventListener("keydown",function(event) {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    sendAIMessage();
+  }
+});
+
+// Voice Input
+function startVoice() {
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    alert("Voice input is not supported in this browser. Please use Chrome.");
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = "hi-IN";
+  recognition.interimResults = false;
+
+  document.getElementById("aiStatus").textContent =
+    "Listening... Speak now.";
+
+  recognition.onresult = function(event) {
+    document.getElementById("aiMessage").value =
+      event.results[0][0].transcript;
+
+    sendAIMessage();
+  };
+
+  recognition.onerror = function() {
+    document.getElementById("aiStatus").textContent =
+      "Voice input failed. Please try again.";
+  };
+
+  recognition.start();
+}
+
+// Voice Output
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "hi-IN";
+  speech.rate = 1;
+
+  window.speechSynthesis.speak(speech);
+}
+
+renderMenu();
+renderCart();
+changeMode();
+</script>
+
+</body>
+  </html>
