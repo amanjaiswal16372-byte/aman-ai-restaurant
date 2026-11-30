@@ -249,6 +249,103 @@ export default {
       }
 
       return response({ error: "API route not found" }, 404);
+            // Gemini AI Waiter
+      if (path === "/api/ai/chat" && request.method === "POST") {
+
+        if (!env.GEMINI_API_KEY) {
+          return response({ error: "Gemini API key missing" }, 503);
+        }
+
+        const data = await request.json();
+        const message = String(data.message || "").trim();
+
+        if (!message || message.length > 1000) {
+          return response({ error: "Message must be 1-1000 characters" }, 400);
+        }
+
+        // Basic protection against sending personal details to Gemini
+        const personalInfo =
+          /[6-9]\d{9}|[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}|my name is|mera naam|mobile|phone|whatsapp|address|pincode|pin code|ghar ka pata/i;
+
+        if (personalInfo.test(message)) {
+          return response({
+            error: "Please do not share personal information with AI. Ask a food-related question."
+          }, 400);
+        }
+
+        const menu = [
+          "Chocolate Truffle Cake - Rs 650",
+          "Red Velvet Cupcake - Rs 120",
+          "Butter Croissant - Rs 95",
+          "Blueberry Cheesecake - Rs 240",
+          "Chocolate Brownie - Rs 150",
+          "Bento Celebration Cake - Rs 499"
+        ];
+
+        const prompt = `
+You are the friendly AI waiter of A1 RESTAURANT.
+
+Speak naturally and politely.
+Understand Hindi and English.
+Recommend food according to customer taste and budget.
+Use only the following restaurant menu and prices:
+
+${menu.join("\n")}
+
+Rules:
+1. Never invent menu items or prices.
+2. Help customers choose food.
+3. Suggest useful combinations when appropriate.
+4. Never claim an order has been placed.
+5. Never ask for phone number, name or address.
+6. Tell the customer to use the restaurant order form to confirm an order.
+
+Customer message:
+${message}
+`;
+
+        const geminiResponse = await fetch(
+          "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-goog-api-key": env.GEMINI_API_KEY
+            },
+            body: JSON.stringify({
+              contents: [{
+                role: "user",
+                parts: [{ text: prompt }]
+              }],
+              generationConfig: {
+                maxOutputTokens: 300
+              }
+            })
+          }
+        );
+
+        if (!geminiResponse.ok) {
+          return response({
+            error: "Gemini service is temporarily unavailable"
+          }, 502);
+        }
+
+        const result = await geminiResponse.json();
+
+        const reply = result.candidates?.[0]?.content?.parts
+          ?.map(part => part.text || "")
+          .join("")
+          .trim();
+
+        if (!reply) {
+          return response({ error: "Gemini returned an empty response" }, 502);
+        }
+
+        return response({
+          success: true,
+          reply
+        });
+      }
 
     } catch (error) {
       return response({
