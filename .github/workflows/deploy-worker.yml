@@ -3,8 +3,6 @@ name: Deploy A1 Restaurant API
 
 on:
 push:
-
-
 branches:
 - main
 workflow_dispatch:
