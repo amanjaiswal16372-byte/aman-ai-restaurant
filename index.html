@@ -1,24 +1,260 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bake & Brown | Order</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A1 RESTAURANT | Order Online</title>
+
 <style>
-*{box-sizing:border-box}body{margin:0;background:#fff8ef;color:#2c1b14;font-family:system-ui,Arial}header{background:#382117;color:#fff;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px}header small{display:block;color:#e5c8ad;letter-spacing:2px;font-size:10px}.wrap{max-width:1100px;margin:auto;padding:24px 16px}.hero{background:linear-gradient(120deg,#efd6b7,#fff1df);padding:28px;border-radius:22px;margin-bottom:22px}.hero h2{font:clamp(30px,5vw,48px) Georgia;margin:8px 0}.hero p{color:#745543}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:#fff;border:1px solid #eadaca;border-radius:17px;padding:16px}.art{background:#f8e8d5;border-radius:13px;height:120px;display:grid;place-items:center;font-size:60px}.btn{border:0;border-radius:10px;padding:11px 14px;background:#6b3928;color:white;font-weight:700;cursor:pointer}.soft{background:#f3e3d2;color:#6b3928}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}input,textarea{width:100%;padding:11px;border:1px solid #e4d3c2;border-radius:10px;margin:5px 0 10px;font:inherit}label{font-size:12px;color:#806858}.cols{display:grid;grid-template-columns:1.3fr .7fr;gap:16px}.line{padding:9px 0;border-bottom:1px solid #eee}.chat{height:230px;overflow:auto;display:flex;flex-direction:column;gap:8px;margin:8px 0}.bubble{background:#f4e7da;border-radius:12px;padding:10px;font-size:13px;max-width:90%}.user{align-self:flex-end;background:#6b3928;color:white}.notice{font-size:12px;color:#826d5c}@media(max-width:720px){.cols{grid-template-columns:1fr}}
-</style></head><body>
-<header><div><b>BAKE & BROWN</b><small>BAKED WITH LOVE · SERVED WITH JOY</small></div><span>Customer Menu</span></header>
-<div class="wrap"><section class="hero"><small>PREMIUM BAKERY EXPERIENCE</small><h2>Your cravings,<br>beautifully served.</h2><p>Discover signature cakes, fresh bakes and little treats.</p></section>
-<div class="cols"><section><h2>Our favourites</h2><div class="grid" id="menu"></div></section>
-<aside><div class="card"><h2>Your basket</h2><div id="cart">Basket is empty.</div><h3>Total: <span id="total">₹0</span></h3><h3>Customer details</h3><label>Name</label><input id="name" placeholder="Your name"><label>Mobile (10 digits)</label><input id="phone" maxlength="10" inputmode="numeric" placeholder="Mobile number"><label>Delivery address</label><textarea id="address" rows="3" placeholder="Full delivery address"></textarea><button class="btn" onclick="place()">Place demo order</button><p class="notice">Demo only: no real payment or OTP.</p></div>
-<div class="card" style="margin-top:14px"><h2>Your order</h2><div id="tracking">Place an order to track it.</div><div id="messages"></div></div></aside></div>
-<section class="card" style="margin-top:18px"><h2>AI Bakery Buddy</h2><p class="notice">Ask about flavours or request help. Unknown/allergen questions are sent to staff in this demo.</p><div id="chat" class="chat"><div class="bubble">Hi! What are you craving today? 🍰</div></div><div class="row"><input id="q" placeholder="e.g. I want something chocolate" style="flex:1;min-width:150px;margin:0" onkeydown="if(event.key==='Enter')ask()"><button class="btn soft" onclick="voice()">🎙</button><button class="btn" onclick="ask()">Send</button></div><button class="btn soft" style="margin-top:8px" onclick="speak()">🔊 Hear reply</button></section>
-</div><script>
-const items=[["Chocolate Truffle Cake","Rich chocolate ganache",650,"🎂"],["Red Velvet Cupcake","Velvety cocoa frosting",120,"🧁"],["Butter Croissant","Golden and flaky",95,"🥐"],["Blueberry Cheesecake","Creamy with berry notes",240,"🍰"],["Chocolate Brownie","Fudgy centre",150,"🍫"],["Bento Celebration Cake","A little cake for a big moment",499,"🎁"]];
-let cart={},user=null,last="",orders=JSON.parse(localStorage.bbOrders||"[]"),requests=JSON.parse(localStorage.bbRequests||"[]");
-function draw(){menu.innerHTML=items.map((p,i)=>`<div class="card"><div class="art">${p[3]}</div><h3>${p[0]}</h3><p>${p[1]}</p><div class="row"><b>₹${p[2]}</b><button class="btn soft" onclick="add(${i})">+ Add</button></div></div>`).join("");drawCart();drawTrack()}
-function add(i){cart[i]=(cart[i]||0)+1;drawCart()}
-function drawCart(){let a=Object.keys(cart);document.getElementById("cart").innerHTML=a.length?a.map(i=>`<div class="line">${items[i][0]} × ${cart[i]} <button class="btn soft" onclick="cart[${i}]--;if(cart[${i}]<=0)delete cart[${i}];drawCart()">−</button></div>`).join(""):"Basket is empty.";document.getElementById("total").textContent="₹"+a.reduce((s,i)=>s+items[i][2]*cart[i],0)}
-function place(){let n=name.value.trim(),p=phone.value.trim(),a=address.value.trim();if(!Object.keys(cart).length)return alert("Please add a menu item.");if(!n||!/^\d{10}$/.test(p)||!a)return alert("Please enter name, valid phone and address.");user={name:n,phone:p,address:a};let o={id:"BB"+Date.now().toString().slice(-6),user,items:Object.keys(cart).map(i=>({name:items[i][0],qty:cart[i],price:items[i][2]})),total:Object.keys(cart).reduce((s,i)=>s+items[i][2]*cart[i],0),status:"Order received",messages:[],fresh:true};orders.unshift(o);localStorage.bbOrders=JSON.stringify(orders);cart={};drawCart();drawTrack();alert("Demo order placed! Owner panel will show it on this browser.")}
-function drawTrack(){let o=orders.find(x=>user&&x.user.phone===user.phone);document.getElementById("tracking").innerHTML=o?`<b>${o.id}</b><p>Status: <b>${o.status}</b></p>`:"Place an order to track it.";document.getElementById("messages").innerHTML=o?o.messages.map(m=>`<div class="bubble">${m}</div>`).join(""):""}
-function addMsg(t,who){let el=document.createElement("div");el.className="bubble "+(who?"user":"");el.textContent=t;chat.appendChild(el);chat.scrollTop=chat.scrollHeight}
-function ask(){let t=q.value.trim();if(!t)return;q.value="";addMsg(t,true);let x=t.toLowerCase(),a="",human=/water|pani|पानी|allerg|ingredient|nut|gluten|delivery|address|spicy|mirchi|मिर्च/.test(x);if(/choc|चॉकलेट/.test(x))a="Chocolate Truffle Cake or our fudgy Brownie could be perfect. Would you like to add one to your basket?";else if(/cake|birthday|celebration/.test(x))a="Our Bento Celebration Cake is a lovely choice. You can add it from the menu.";else if(/water|pani|पानी/.test(x))a="I'll let our team know you'd like water.";else if(human)a="I don't want to guess about that. I'll send your question to our team.";else a="I can help you explore our sample menu. Tell me a flavour—chocolate, fruity, or something freshly baked?";addMsg(a,false);last=a;if(human){requests.unshift({id:"WR"+Date.now().toString().slice(-5),name:user?user.name:"Guest",phone:user?user.phone:"Not logged in",question:t,reply:"",done:false});localStorage.bbRequests=JSON.stringify(requests)}}
-function voice(){let S=window.SpeechRecognition||window.webkitSpeechRecognition;if(!S)return alert("Voice input is not supported in this browser.");let r=new S();r.lang="en-IN";r.onresult=e=>{q.value=e.results[0][0].transcript;ask()};r.start()}
-function speak(){if(!last)return;let u=new SpeechSynthesisUtterance(last);u.lang="en-IN";speechSynthesis.speak(u)}
-draw();setInterval(()=>{orders=JSON.parse(localStorage.bbOrders||"[]");requests=JSON.parse(localStorage.bbRequests||"[]");drawTrack()},1500);
-</script></body></html>
+*{box-sizing:border-box}
+body{margin:0;background:#fff8ef;color:#302016;font-family:Arial,sans-serif}
+header{background:#382117;color:white;padding:20px;text-align:center}
+header h1{margin:0}
+.wrap{max-width:1000px;margin:auto;padding:18px}
+.hero{background:#f2ddc5;padding:25px;border-radius:18px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.card{background:white;border:1px solid #eadaca;border-radius:15px;padding:16px;margin-bottom:15px}
+.art{font-size:55px;text-align:center;background:#f8eadb;padding:20px;border-radius:12px}
+button{border:0;border-radius:9px;padding:12px;background:#713d27;color:white;font-weight:bold;cursor:pointer}
+input,textarea,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;margin:7px 0 14px;font-size:15px}
+label{font-weight:bold;font-size:13px}
+.line{padding:10px 0;border-bottom:1px solid #eee}
+.success{color:green;font-weight:bold}
+.error{color:red;font-weight:bold}
+@media(max-width:600px){.wrap{padding:12px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>A1 RESTAURANT</h1>
+<p>Fresh Food • Great Taste • Easy Ordering</p>
+</header>
+
+<div class="wrap">
+
+<section class="hero">
+<h2>Welcome to A1 RESTAURANT 🍽️</h2>
+<p>Choose your favourite food and order easily.</p>
+</section>
+
+<h2>Our Menu</h2>
+<div class="grid" id="menu"></div>
+
+<div class="card">
+<h2>Your Cart 🛒</h2>
+<div id="cart">Your cart is empty.</div>
+<h3>Total: ₹<span id="total">0</span></h3>
+</div>
+
+<div class="card">
+<h2>Customer Details</h2>
+
+<label>Your Name</label>
+<input id="customerName" placeholder="Enter your name">
+
+<label>Mobile Number</label>
+<input id="phone" maxlength="10" inputmode="numeric" placeholder="10 digit mobile number">
+
+<label>Order Type</label>
+<select id="mode" onchange="changeMode()">
+<option value="restaurant">Dine In - Restaurant</option>
+<option value="delivery">Home Delivery</option>
+</select>
+
+<div id="tableBox">
+<label>Table Number</label>
+<input id="tableNumber" placeholder="Enter table number">
+</div>
+
+<div id="addressBox" style="display:none">
+<label>Delivery Address</label>
+<textarea id="address" placeholder="Enter complete delivery address"></textarea>
+</div>
+
+<button onclick="placeOrder()">Confirm Order</button>
+
+<p id="result"></p>
+</div>
+
+<div class="card">
+<h2>Track Your Order</h2>
+<input id="trackCode" placeholder="Enter Order Code">
+<button onclick="trackOrder()">Track Order</button>
+<div id="tracking"></div>
+</div>
+
+</div>
+
+<script>
+
+const API="https://a1-restaurant-api.amanjaiswal16372.workers.dev";
+
+const products=[
+{name:"Chocolate Truffle Cake",price:650,emoji:"🎂"},
+{name:"Red Velvet Cupcake",price:120,emoji:"🧁"},
+{name:"Butter Croissant",price:95,emoji:"🥐"},
+{name:"Blueberry Cheesecake",price:240,emoji:"🍰"},
+{name:"Chocolate Brownie",price:150,emoji:"🍫"},
+{name:"Bento Celebration Cake",price:499,emoji:"🎁"}
+];
+
+let cart={};
+
+function renderMenu(){
+document.getElementById("menu").innerHTML=products.map((p,i)=>`
+<div class="card">
+<div class="art">${p.emoji}</div>
+<h3>${p.name}</h3>
+<h3>₹${p.price}</h3>
+<button onclick="add(${i})">Add to Cart</button>
+</div>
+`).join("");
+}
+
+function add(i){
+cart[i]=(cart[i]||0)+1;
+renderCart();
+}
+
+function remove(i){
+cart[i]--;
+if(cart[i]<=0)delete cart[i];
+renderCart();
+}
+
+function renderCart(){
+let keys=Object.keys(cart);
+let total=0;
+
+document.getElementById("cart").innerHTML=keys.length?
+keys.map(i=>{
+let p=products[i];
+total+=p.price*cart[i];
+return `<div class="line">
+${p.name} × ${cart[i]}
+<button onclick="remove(${i})">−</button>
+</div>`;
+}).join(""):"Your cart is empty.";
+
+document.getElementById("total").textContent=total;
+}
+
+function changeMode(){
+let mode=document.getElementById("mode").value;
+document.getElementById("tableBox").style.display=
+mode==="restaurant"?"block":"none";
+document.getElementById("addressBox").style.display=
+mode==="delivery"?"block":"none";
+}
+
+async function placeOrder(){
+
+let name=document.getElementById("customerName").value.trim();
+let phone=document.getElementById("phone").value.trim();
+let mode=document.getElementById("mode").value;
+let tableNumber=document.getElementById("tableNumber").value.trim();
+let address=document.getElementById("address").value.trim();
+
+let result=document.getElementById("result");
+
+if(!name||!/^\d{10}$/.test(phone)){
+result.innerHTML='<span class="error">Enter valid name and mobile number.</span>';
+return;
+}
+
+if(!Object.keys(cart).length){
+result.innerHTML='<span class="error">Please add food to cart.</span>';
+return;
+}
+
+if(mode==="restaurant"&&!tableNumber){
+result.innerHTML='<span class="error">Enter table number.</span>';
+return;
+}
+
+if(mode==="delivery"&&!address){
+result.innerHTML='<span class="error">Enter delivery address.</span>';
+return;
+}
+
+let items=Object.keys(cart).map(i=>({
+name:products[i].name,
+price:products[i].price,
+quantity:cart[i]
+}));
+
+let payload={name,phone,mode,tableNumber,address,items};
+
+result.textContent="Placing your order...";
+
+try{
+
+let response=await fetch(API+"/api/orders",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(payload)
+});
+
+let data=await response.json();
+
+if(!response.ok)throw new Error(data.error||"Order failed");
+
+result.innerHTML=
+`<span class="success">
+Order successfully placed!<br>
+Order Code: ${data.orderCode}<br>
+Total: ₹${data.total}
+</span>`;
+
+document.getElementById("trackCode").value=data.orderCode;
+
+cart={};
+renderCart();
+
+}catch(error){
+result.innerHTML='<span class="error">'+error.message+'</span>';
+}
+
+}
+
+async function trackOrder(){
+
+let code=document.getElementById("trackCode").value.trim();
+let box=document.getElementById("tracking");
+
+if(!code){
+box.textContent="Enter your order code.";
+return;
+}
+
+box.textContent="Checking order...";
+
+try{
+let response=await fetch(API+"/api/orders/"+encodeURIComponent(code));
+let data=await response.json();
+
+if(!response.ok)throw new Error(data.error||"Order not found");
+
+let o=data.order;
+
+box.innerHTML=`
+<h3>Order: ${o.order_code}</h3>
+<p>Customer: ${o.name}</p>
+<p>Status: <b>${o.status}</b></p>
+<p>Total: ₹${o.total_amount}</p>
+`;
+
+}catch(error){
+box.textContent=error.message;
+}
+
+}
+
+renderMenu();
+renderCart();
+
+</script>
+</body>
+</html>
